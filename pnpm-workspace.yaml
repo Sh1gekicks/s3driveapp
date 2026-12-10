@@ -11,3 +11,13 @@ allowBuilds:
 
 # 公開から 1 日（1,440 分）未満のバージョンはインストールしない（pnpm 11 以降の既定値を明示）
 minimumReleaseAge: 1440
+
+# 推移的依存を勧告の修正版に上げる。いずれも WebdriverIO 9 系（E2E）の依存で、
+# 上流が修正版に移ったら外す（@wdio/tauri-service が webdriverio 10 に対応したら見直す）
+overrides:
+  # GHSA-ghv9-86vm-4v8m, GHSA-m6qr-m48x-3xhh, GHSA-w3gc-668g-rf8f（create-wdio・execa・foreground-child 経由）
+  cross-spawn@>=7.0.0 <7.1.1: ^7.1.1
+  # GHSA-c6wh-w8c3-cv3g（@wdio/config の glob 10、mocha 10 の glob 8。どちらも sync／hasMagic だけを使う）
+  glob@<14.0.6: ^14.0.6
+  # GHSA-c859-jr93-m5j4（archiver の readdir-glob。Minimatch クラスだけを使う）
+  minimatch@>=7.4.0 <11.0.8: ^11.0.8
