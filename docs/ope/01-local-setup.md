@@ -7,7 +7,7 @@
 | macOS | 13 以降 | アプリの実行・ビルド | フロントエンドと `s3drive-core` の開発・テストは Linux でも行える |
 | Xcode Command Line Tools | 最新 | Rust のリンク、`codesign` | Xcode 本体は不要 |
 | Rust | stable | バックエンド | `rust-toolchain.toml` で指定。rustup で導入する |
-| Node.js | 26 | フロントエンド | `.node-version` で指定 |
+| Node.js | 26（E2E テストには 26.12.1 以降） | フロントエンド | `.node-version` で指定 |
 | pnpm | 12 | パッケージ管理 | `package.json` の `packageManager` で指定 |
 | Docker | — | 結合テスト・E2E の S3 モック（moto） | Docker Desktop、OrbStack、colima などのいずれか |
 | GitHub CLI（任意） | — | ワークフローの実行・リリースの確認 | `gh` |

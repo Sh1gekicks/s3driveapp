@@ -70,7 +70,7 @@ flowchart TB
 | 区分 | 採用技術 | 用途・備考 |
 |---|---|---|
 | 言語 | Rust stable（edition 2024） | |
-| デスクトップシェル | Tauri 2.x（2.11） | REQ-D01 |
+| デスクトップシェル | Tauri 2.x（2.13） | REQ-D01 |
 | Tauri プラグイン | dialog、opener、log、updater、process、window-state、single-instance、notification、clipboard-manager | 用途は §6.3。設定ファイルは Tauri 非依存にするため `s3drive-core` の `SettingsStore` で読み書きする（D1、[06 §2](06-data.md#2-設定ファイル)） |
 | 非同期 | tokio、tokio-util（`CancellationToken`）、futures | |
 | AWS SDK | aws-config、aws-sdk-s3、aws-sdk-sts、aws-sdk-cloudwatch、aws-sdk-costexplorer、aws-sdk-pricing | REQ-T01。`BehaviorVersion::latest()` |

@@ -96,9 +96,12 @@ export async function contextMenu(name: string, item: string) {
   await menuItem.click();
 }
 
-/** 表示中のダイアログ（dialog または alertdialog）。 */
+/**
+ * 表示中のダイアログ（dialog または alertdialog）。トーストも同じロールを持つため、通知の領域（region）の中は除く
+ * （`$` は複数の要素に一致するとエラーになる）。
+ */
 export async function dialog(): Promise<ChainablePromiseElement> {
-  const el = $('[role="dialog"], [role="alertdialog"]');
+  const el = $(':is([role="dialog"], [role="alertdialog"]):not([role="region"] *)');
   await el.waitForDisplayed();
   return el;
 }
