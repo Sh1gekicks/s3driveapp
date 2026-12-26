@@ -74,7 +74,10 @@ CloudWatch の S3 日次メトリクス、Cost Explorer、Price List は moto �
 
 ### 2.5 E2E テスト
 
-- WebdriverIO と `@wdio/tauri-service` を使う。`@wdio/tauri-service` は E2E の実行環境への影響が大きいため、`package.json` でバージョンを固定し（2026 年 9 月時点で 1.4.0。範囲指定をしない）、更新するときは E2E テストが通ることを確認してから取り込む（Renovate の「WebdriverIO」グループ）。アプリには WebDriver サーバーを内蔵するプラグイン（`tauri-plugin-wdio-webdriver`）を組み込むが、Cargo の `e2e` 機能を有効にしたビルドに限り、リリースビルドには含めない。
+- WebdriverIO と `@wdio/tauri-service` を使う。`@wdio/tauri-service` は E2E の実行環境への影響が大きいため、`package.json` でバージョンを固定し（2026 年 12 月時点で 2.0.0。範囲指定をしない）、更新するときは E2E テストが通ることを確認してから取り込む（Renovate の「WebdriverIO」グループ）。アプリには WebDriver サーバーを内蔵するプラグイン（`tauri-plugin-wdio-webdriver`）を組み込むが、Cargo の `e2e` 機能を有効にしたビルドに限り、リリースビルドには含めない。
+- `@wdio/tauri-service` と `tauri-plugin-wdio-webdriver` は同じメジャー版にそろえて更新する。2.0 は WebdriverIO 10.2（または 9.33）以降と Tauri 2.13 以降を必要とする。
+- WebdriverIO 10 の `$` は、複数の要素に一致するとエラーになる（strict）。無効にはせず、1 つに絞れるセレクタを書く。トーストも `role="dialog"` を持つため、ダイアログは `e2e/helpers.ts` の `dialog()` で探す。
+- 依存の勧告への対応で `webdriverio` から `cheerio` を外している（`pnpm-workspace.yaml` の `overrides`）。`getHTML()` と、それを使う `toHaveHTML()`・`toMatchSnapshot()` は使わない。
 - `e2e` ビルドでは、Google サインインを固定のセッションを返すテスト用の実装に置き換え、接続先は moto にする（本物の Google ログインは自動化しない）。
 - ファイル選択ダイアログの代わりに、テスト用のフックで選択 ID を発行する。
 

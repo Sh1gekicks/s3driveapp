@@ -38,8 +38,7 @@ pub fn install(app: &App) -> tauri::Result<()> {
         .general
         .show_menu_bar_icon;
     let tray = TrayIconBuilder::with_id(TRAY_ID)
-        .icon(icon)
-        .icon_as_template(true)
+        .icon_templated(icon)
         .tooltip("S3 Drive")
         .menu(&menu)
         .show_menu_on_left_click(true)

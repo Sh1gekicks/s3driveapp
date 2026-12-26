@@ -12,12 +12,14 @@ allowBuilds:
 # 公開から 1 日（1,440 分）未満のバージョンはインストールしない（pnpm 11 以降の既定値を明示）
 minimumReleaseAge: 1440
 
-# 推移的依存を勧告の修正版に上げる。いずれも WebdriverIO 9 系（E2E）の依存で、
-# 上流が修正版に移ったら外す（@wdio/tauri-service が webdriverio 10 に対応したら見直す）
+# WebdriverIO 10 系（E2E）の推移的依存の勧告に対応する。上流が修正版に移ったら外す
 overrides:
-  # GHSA-ghv9-86vm-4v8m, GHSA-m6qr-m48x-3xhh, GHSA-w3gc-668g-rf8f（create-wdio・execa・foreground-child 経由）
-  cross-spawn@>=7.0.0 <7.1.1: ^7.1.1
-  # GHSA-c6wh-w8c3-cv3g（@wdio/config の glob 10、mocha 10 の glob 8。どちらも sync／hasMagic だけを使う）
-  glob@<14.0.6: ^14.0.6
-  # GHSA-c859-jr93-m5j4（archiver の readdir-glob。Minimatch クラスだけを使う）
+  # GHSA-qxr8-q827-836c（mocha 12 の glob 13。テストファイルの検索に sync／hasMagic だけを使う）
+  glob@>=13.0.5 <14.0.6: ^14.0.6
+  # GHSA-c859-jr93-m5j4（mocha 12 と、archiver の readdir-glob の minimatch 10）
   minimatch@>=7.4.0 <11.0.8: ^11.0.8
+  # GHSA-4x64-245j-54h4（css-what）, GHSA-qx47-vpjg-465w（domutils）。最新の cheerio も修正版に対応しておらず、
+  # domutils 4 は cheerio-select が使う isTag などを公開しないため、上げずに cheerio ごと外す。
+  # webdriverio は getHTML()（BiDi で shadow DOM を含める場合）の中でだけ cheerio を読み込む。
+  # E2E では getHTML() と、それを使う toHaveHTML()・toMatchSnapshot() を使わない
+  webdriverio>cheerio: '-'
